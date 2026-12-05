@@ -1,0 +1,6 @@
+{
+  "name": "For Nidhi — A Blooming Apology",
+  "description": "A sequenced virtual bouquet of blooming lilies and roses with a heartfelt apology letter for Nidhi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

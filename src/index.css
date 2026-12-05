@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #140b0e;
+    color: #faf5f0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-3px);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 42px), 104vh, 0) rotate(var(--spin-deg, 240deg)) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes softBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 7s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+.animate-soft-breath {
+  animation: softBreath 6s ease-in-out infinite;
+}
+
+.animate-petal-fall {
+  animation: petalFall var(--fall-duration, 12s) linear var(--fall-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-sway,
+  .animate-soft-breath,
+  .animate-petal-fall {
+    animation: none !important;
+  }
+}
